@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Travel.com – Discover Nagpur | Places, Hotels, Reviews</title>
+		<meta name="description" content="Travel.com: Explore the best places to visit in Nagpur, find hotels, and read user reviews. Plan your trip with smart search and easy booking forms." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="css/styles.css" />
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23ff6a3d' d='M64 8c30.9 0 56 25.1 56 56s-25.1 56-56 56S8 94.9 8 64 33.1 8 64 8z'/%3E%3Cpath fill='white' d='M64 30c-15.5 0-28 12.5-28 28s12.5 28 28 28 28-12.5 28-28-12.5-28-28-28zm0 48c-11 0-20-9-20-20s9-20 20-20 20 9 20 20-9 20-20 20z'/%3E%3Cpath fill='white' d='M72 68l-8 22-8-22h16z'/%3E%3C/svg%3E" />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container nav">
+				<a href="#home" class="brand" aria-label="Travel dot com home">
+					<span class="brand-icon" aria-hidden="true">✈️</span>
+					<span class="brand-text">Travel.com</span>
+				</a>
+				<nav aria-label="Primary">
+					<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰</button>
+					<ul id="primaryNav" class="nav-list">
+						<li><a href="#home">Home</a></li>
+						<li><a href="#places">Places</a></li>
+						<li><a href="#hotels">Hotels</a></li>
+            
+						<li><a href="#map">Map</a></li>
+						<li><button id="themeToggle" class="linklike" aria-label="Toggle color theme">🌙</button></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main id="home">
+			<section class="hero">
+				<div class="container hero-inner">
+					<h1>Discover Nagpur</h1>
+					<p class="subtitle">Find the best places, compare hotels, and share your experience.</p>
+					<form id="globalSearchForm" class="search" role="search" aria-label="Global search">
+						<label class="visually-hidden" for="globalSearch">Search places or hotels</label>
+						<input id="globalSearch" name="q" type="search" placeholder="Search places or hotels in Nagpur" autocomplete="off" />
+						<button type="submit" class="btn">Search</button>
+					</form>
+					<div class="quick-filters" aria-label="Quick filters">
+						<button class="chip" data-filter="lake">Lakes</button>
+						<button class="chip" data-filter="temple">Temples</button>
+						<button class="chip" data-filter="park">Parks</button>
+						<button class="chip" data-filter="museum">Museums</button>
+						<button class="chip" data-filter="popular">Popular</button>
+					</div>
+				</div>
+			</section>
+
+			<section id="places" class="section">
+				<div class="container">
+					<header class="section-header">
+						<h2>Best Places to Visit in Nagpur</h2>
+						<div class="controls">
+							<label>
+								Category
+								<select id="placeCategory">
+									<option value="all">All</option>
+									<option value="popular">Popular</option>
+									<option value="lake">Lakes</option>
+									<option value="temple">Temples</option>
+									<option value="park">Parks</option>
+									<option value="museum">Museums</option>
+									<option value="fort">Fort</option>
+									<option value="science">Science</option>
+								</select>
+							</label>
+							<label>
+								Sort by
+								<select id="placeSort">
+									<option value="rating">Rating</option>
+									<option value="name">Name</option>
+								</select>
+							</label>
+						</div>
+					</header>
+					<div id="placesGrid" class="grid"></div>
+				</div>
+			</section>
+
+			<section id="hotels" class="section alt">
+				<div class="container">
+					<header class="section-header">
+						<h2>Hotels & Stays</h2>
+						<div class="controls">
+							<label>
+								Max price (₹/night)
+								<input type="range" id="priceRange" min="500" max="8000" step="100" value="8000" />
+							</label>
+							<span id="priceRangeValue">₹8000</span>
+							<label>
+								Min rating
+								<select id="hotelRatingFilter">
+									<option value="0">Any</option>
+									<option value="3">3+</option>
+									<option value="4">4+</option>
+									<option value="4.5">4.5+</option>
+								</select>
+							</label>
+						</div>
+					</header>
+					<div id="hotelsGrid" class="grid"></div>
+
+					<aside id="recentBookings" class="aside">
+						<h3>Recent Bookings (local)</h3>
+						<ul id="recentBookingsList" class="list"></ul>
+					</aside>
+				</div>
+			</section>
+
+
+
+			<section id="map" class="section alt">
+				<div class="container">
+					<header class="section-header">
+						<h2>Nagpur on the Map</h2>
+					</header>
+								<div class="map-wrap">
+									<iframe class="map-frame" title="Map of Nagpur" src="https://www.openstreetmap.org/export/embed.html?bbox=78.9%2C21.05%2C79.2%2C21.25&amp;layer=mapnik" loading="lazy"></iframe>
+								</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container footer-inner">
+				<p>© <span id="year"></span> Travel.com – A demo travel guide for Nagpur.</p>
+				<nav aria-label="Footer">
+					<a href="#about" id="aboutLink">About</a>
+					<a href="#contact" id="contactLink">Contact</a>
+					<a href="#privacy" id="privacyLink">Privacy</a>
+				</nav>
+			</div>
+		</footer>
+
+		<!-- Booking modal -->
+		<dialog id="bookingDialog" class="dialog">
+			<form method="dialog" class="card" id="bookingForm">
+				<header class="dialog-header">
+					  <h3>Book your stay</h3>
+					  <button type="submit" value="cancel" aria-label="Close" class="icon-btn">✖</button>
+				</header>
+				<div class="stack">
+					<input type="text" name="hotelId" hidden />
+					<label>
+						Hotel
+						<input type="text" name="hotelName" readonly />
+					</label>
+					<div class="grid two">
+						<label>
+							Check-in
+							<input type="date" name="checkin" required />
+						</label>
+						<label>
+							Check-out
+							<input type="date" name="checkout" required />
+						</label>
+					</div>
+					<div class="grid three">
+						<label>
+							Guests
+							<input type="number" name="guests" min="1" max="8" value="2" required />
+						</label>
+						<label>
+							Rooms
+							<input type="number" name="rooms" min="1" max="4" value="1" required />
+						</label>
+						<label>
+							Price/night (₹)
+							<input type="number" name="price" readonly />
+						</label>
+					</div>
+					<div class="estimate">
+						<strong>Total:</strong> <span id="bookingTotal">₹0</span>
+					</div>
+					<div class="grid two">
+						<label>
+							Your name
+							<input type="text" name="name" required />
+						</label>
+						<label>
+							Email
+							<input type="email" name="email" required />
+						</label>
+					</div>
+					<div class="actions">
+						<button type="submit" value="confirm" class="btn">Confirm booking</button>
+						<button type="button" id="bookingCancel" class="btn secondary">Cancel</button>
+					</div>
+					<p class="muted">Demo only: bookings are saved to your browser. No payment is processed.</p>
+				</div>
+			</form>
+		</dialog>
+
+		<script src="js/app.js" defer></script>
+	</body>
+	</html>
